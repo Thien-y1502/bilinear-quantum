@@ -1,5 +1,32 @@
 # Changelog
 
+## 5.0.0
+
+- Upgraded the library to the Structured Bilinear Quantum Operator Learning
+  (`SBQO`) dual-mode core (`SBQO_V5_DUAL_MODE`) exposing both `bilinear_quantum`
+  and `blq` (`blq.algebra`, `blq.nn`, `blq.nn.hardware`, `blq.tasks`).
+- Added Mode A exact two-register quantum circuit execution (CSWAP Jordan/Lie
+  channels, ancilla-free Bell SWAP, finite-shot & local-depolarizing
+  `ShotEstimator`, and Qiskit/PennyLane/Aer parity backends) alongside Mode B
+  polynomial-dimension dynamical Lie algebra and Wedderburn block propagation
+  (`WedderburnBlockSimulator`, `AdjointBilinearSimulator`,
+  `GaussianCayleySimulator`, `FiltrationSimulator`, and
+  `DualJordanLieHirotaHead`).
+- Added Jordan-Lie operator algebra, trainability diagnostics, and Hirota
+  differential-lift certification (`DualJordanLieHirota`,
+  `maurer_cartan_hirota_hessian`).
+- Added `blq.nn.hardware` (`QPUCircuitCompiler`, `ReadoutMitigator`,
+  `quantize_angles_pi36`, `enforce_spark_budget`,
+  `parse_openquantum_web_counts`) while moving heavy provider SDKs (`qiskit`,
+  `pennylane`, `qiskit-aer`, `qiskit-ibm-runtime`, `quantuminspire`) into
+  optional extras (`[sim]`, `[ibm]`, `[qi]`).
+- Preserved all 34 stable `bilinear_quantum` task constructors and `bq.nn`
+  neural modules, routing them through the `SBQO_V5_DUAL_MODE` core.
+- Bounded real-QPU validation on QuTech `Tuna-9` and `IQM Garnet` covers
+  small-scale (`n in {2, 3, 4}`, `M in {2, 4, 10}`, `128-512` shots)
+  algebraic and circuit-channel identities only; application-dataset SOTA and
+  asymptotic quantum advantage are explicitly not claimed.
+
 ## 4.2.0
 
 - Added the public `bilinear_quantum.nn` namespace for reusable BQDL v5 Torch
